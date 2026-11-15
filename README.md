@@ -48,7 +48,7 @@ Deux configurations sont comparées :
 
 Les performances sont étudiées à l'aide de plusieurs indicateurs :
 - Average Precision.
-- ROC AUC.
+- PR AUC.
 - Précision.
 - Rappel.
 - F1-score.
