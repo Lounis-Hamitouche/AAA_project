@@ -1,0 +1,6 @@
+entsoe-py>=0.8
+pandas>=2.0
+pyarrow
+scikit-learn
+matplotlib
+holidays
