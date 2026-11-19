@@ -1,0 +1,37 @@
+prix-negatifs-da-fr/
+├── README.md                   # question métier, règle J-1 12 h, résultats clés, limites, comment reproduire
+├── requirements.txt            # dépendances (versions figées en fin de projet)
+├── .env.example                # modèle du fichier secret : ENTSOE_API_KEY=xxx
+├── .gitignore                  # ignore .env, data/raw/, caches, brouillons
+├── get_data.py                 # collecte ENTSO-E (prix DA, prévisions J-1 FR/DE) → Parquet figé, à lancer une fois
+│
+├── data/
+│   ├── raw/                    # cache brut des appels API (ignoré par git)
+│   └── processed/
+│       ├── dataset_hourly.parquet  # le jeu horaire commun aux deux binômes
+│       └── splits.json             # découpage figé : jours de test, folds de CV, début du test oct. 2025
+│
+├── src/                        # modules importés par les notebooks
+│   ├── __init__.py             # vide, rend src/ importable
+│   ├── config.py               # chemins, dates de coupure, graine, nb de folds
+│   ├── data.py                 # load_dataset() : lit le Parquet, nettoie, crée date_local
+│   ├── features.py             # les 16 features (résiduelles, parts VRE, cycliques, jours off) + contrôle anti-fuite
+│   ├── split.py                # crée / relit splits.json, renvoie train / test / oos et les folds de CV
+│   ├── baselines.py            # DummyClassifier et règle experte « jour off, 11 h–17 h, résiduelle basse »
+│   ├── models.py               # pipelines des 5 modèles et grilles d'hyperparamètres
+│   └── evaluate.py             # PR-AUC, rappel à précision ≥ 50 %, F1/F2, choix du seuil
+│
+├── notebooks/                  # n'appellent que src/, un propriétaire par notebook
+│   ├── 01_eda.ipynb            # EDA sur le train : cible et dérive, variables brutes, apport du feature engineering
+│   ├── 02_models.ipynb         # baselines, comparaison en CV, tuning, seuil, expériences (persistance, fuite)
+│   ├── 03_final.ipynb          # seul notebook qui touche aux tests : évaluation unique, importances, erreurs
+│   └── scratch/                # brouillons perso, jamais mergés
+│
+├── reports/
+│   ├── figures/                # graphiques générés par les notebooks
+│   └── rapport.pdf             # rapport de cours
+│
+└── tests/
+    └── test_no_leakage.py      # aucun jour en train et en test à la fois, aucune feature interdite
+
+Ordre : python get_data.py → python -m src.split → notebooks 01, 02, 03 → pytest
