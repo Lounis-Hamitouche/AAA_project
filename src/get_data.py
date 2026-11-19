@@ -20,13 +20,14 @@ import argparse
 import os
 import time
 from pathlib import Path
+from src.config import DATA_PROCESSED, DATASET_PATH, ROOT
 
 import pandas as pd
 from entsoe import EntsoePandasClient
 from entsoe.exceptions import NoMatchingDataError
 
-RAW = Path("data/raw")
-OUT = Path("data/processed")
+RAW = ROOT / "data" / "raw"
+OUT = DATA_PROCESSED
 TZ = "Europe/Paris"
 
 FR = "FR"
@@ -161,7 +162,7 @@ def main():
     raw["capacity_FR"] = fetch(client, "capacity", FR, start, end)
 
     df = build_dataset(raw)
-    df.to_parquet(OUT / "dataset_hourly.parquet")
+    df.to_parquet(DATASET_PATH)
     report(df)
     print(f"\nÉcrit : {OUT / 'dataset_hourly.parquet'}")
 
