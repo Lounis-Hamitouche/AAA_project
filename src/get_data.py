@@ -1,12 +1,4 @@
 """
-Collecte des données ENTSO-E pour le projet « heures à prix négatif » (day-ahead France).
-
-Règle anti-fuite : on ne télécharge que des grandeurs connues à J-1 12 h (clôture du DA) :
-  - prix day-ahead FR (la cible) ;
-  - prévisions day-ahead de consommation (FR et DE) ;
-  - prévisions day-ahead solaire / éolien (FR et DE) ;
-  - capacités installées annuelles FR (pour normaliser le solaire).
-
 Usage :
     export ENTSOE_API_KEY="ton-jeton"        # Windows PowerShell : $env:ENTSOE_API_KEY="ton-jeton"
     python get_data.py                       # 2015-01-01 -> aujourd'hui
