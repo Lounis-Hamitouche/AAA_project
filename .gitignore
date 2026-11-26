@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+data/raw/
+.env
+data_preparation.ipynb
+visualization.ipynb
