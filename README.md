@@ -39,7 +39,7 @@ L'analyse exploratoire n'utilise que le jeu d'entraînement, afin qu'aucun choix
 
 ## 3. Méthodologie
 
-1. Exploration et compréhension des données (`notebooks/01_eda.ipynb`).
+1. Exploration et compréhension des données (`eda_et_modeles.ipynb`).
 2. Découpage chronologique train / test / hors échantillon.
 3. Analyse descriptive des prix négatifs (par année, heure, mois, jour de la semaine).
 4. Construction de variables :
